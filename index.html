@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Para Minha Ana 💞 - Te Amo Infinito</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            background: linear-gradient(135deg, #f9e1ff, #ffe4f0, #fff0f5);
+            min-height: 100vh;
+            font-family: 'Roboto', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        body::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('https://media.discordapp.net/attachments/1465921543027687527/1470490039023566908/WhatsApp_Image_2026-02-09_at_15.41.10.jpeg?ex=698b7c11&is=698a2a91&hm=b549e491b774fa6dbb35345223fe6259dfac692e46176390d78f1a94dfb5804a&=&format=webp&width=656&height=881');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.12;
+            z-index: -2;
+        }
+        .container {
+            width: 90%;
+            max-width: 480px;
+            padding: 20px;
+            margin: 0 auto;
+        }
+        .page {
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 30px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.18);
+            padding: 45px 30px;
+            text-align: center;
+            border: 2px solid #ffb6c1;
+            display: none;
+        }
+        .page.active {
+            display: block;
+        }
+        h1, h2 {
+            font-family: 'Great Vibes', cursive;
+            color: #ff69b4;
+            margin-bottom: 20px;
+            font-size: 3.6em;
+            text-shadow: 1px 1px 4px rgba(255,105,180,0.4);
+        }
+        h2 { font-size: 2.8em; }
+        p {
+            color: #333;
+            line-height: 1.7;
+            font-size: 1.22em;
+            margin: 20px 0;
+        }
+        .highlight { color: #ff1493; font-family: 'Dancing Script', cursive; font-size: 1.6em; font-weight: bold; }
+        button {
+            margin-top: 35px;
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #ff69b4, #da70d6);
+            color: white;
+            font-size: 1.3em;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 8px 20px rgba(218,112,214,0.4);
+        }
+        button:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(218,112,214,0.6); }
+        button:active {
+            transform: translateY(2px);
+            box-shadow: 0 4px 10px rgba(218,112,214,0.3);
+            background: linear-gradient(135deg, #da70d6, #ff69b4);
+        }
+        .gif {
+            width: 90%;
+            max-width: 350px;
+            margin: 30px auto;
+            border-radius: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        }
+        .final-image {
+            width: 100%;
+            max-width: 420px;
+            margin: 30px auto;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+            border: 4px solid #ffb6c1;
+        }
+        .surpresa-btn { background: linear-gradient(135deg, #ff3366, #ff69b4); }
+        audio { display: none; }
+
+        /* Animações mais intensas */
+        @keyframes heartFloat {
+            0% { transform: translateY(0) rotate(0deg); opacity:1; }
+            100% { transform: translateY(-300px) rotate(2160deg); opacity:0; }
+        }
+        .heart {
+            position: fixed;
+            font-size: 45px;
+            pointer-events: none;
+            z-index: 999;
+            animation: heartFloat 6s linear forwards;
+        }
+        @keyframes confetti {
+            0% { transform: translateY(0) rotate(0deg); opacity:1; }
+            100% { transform: translateY(-550px) rotate(2520deg); opacity:0; }
+        }
+        .confetti {
+            position: fixed;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            z-index: 999;
+            animation: confetti 7s linear forwards;
+        }
+
+        /* Jogos */
+        .game-container { margin: 30px auto; max-width: 400px; padding: 20px; background: rgba(255,182,193,0.15); border-radius: 20px; }
+        .game-message { margin-top: 25px; font-size: 1.7em; color: #ff1493; font-family: 'Dancing Script', cursive; min-height: 80px; }
+        #memory-game { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+        .memory-card { width: 80px; height: 80px; perspective: 1000px; cursor: pointer; }
+        .memory-card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55); transform-style: preserve-3d; }
+        .memory-card.flipped .memory-card-inner { transform: rotateY(180deg); }
+        .memory-card-front, .memory-card-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 45px; box-shadow: inset 0 0 25px rgba(0,0,0,0.15); }
+        .memory-card-front { background: #ff69b4; color: white; transform: rotateY(180deg); }
+        .memory-card-back { background: linear-gradient(135deg, #ffb6c1, #da70d6); color: white; }
+        .memory-card.matched .memory-card-inner { opacity: 0.8; cursor: default; transform: scale(1.1); }
+
+        #heart-container { position: relative; height: 450px; width: 100%; border: 4px dashed #ff69b4; border-radius: 30px; background: rgba(255,182,193,0.1); overflow: hidden; }
+        .heart-hunt-heart { position: absolute; font-size: 60px; cursor: pointer; transition: all 3.5s ease-out; z-index: 10; pointer-events: auto; }
+
+        #drawing-canvas { border: 6px solid #ff69b4; background: white; border-radius: 30px; cursor: crosshair; display: block; margin: 20px auto; touch-action: none; }
+        .quiz-container { margin: 30px 0; }
+        .quiz-question { font-size: 1.6em; margin: 30px 0; color: #333; }
+        .quiz-input { padding: 15px; width: 90%; border-radius: 25px; border: 4px solid #ff69b4; font-size: 1.2em; margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="page active" id="page0">
+            <h1>💌 Minha Ana...</h1>
+            <p style="font-size:1.4em; margin:40px 0;">Uma cartinha feita com todo o amor.<br>Clique para abrir e deixar a música tocar.</p>
+            <button onclick="abrirCarta()">Abrir com carinho ✨</button>
+        </div>
+        <div class="page" id="page1">
+            <h1>Te encontrei... 💕</h1>
+            <p>De todo o mundo, o destino me trouxe até <span class="highlight">você</span>.</p>
+            <p>Seu sorriso mudou minha vida desde o primeiro dia.</p>
+            <button onclick="nextPage()">Continuar ➜</button>
+        </div>
+        <div class="page" id="page2">
+            <h2>Você é pura magia ✨</h2>
+            <p>Seu jeito doce, suas risadas que iluminam tudo, como você me faz sentir completo...</p>
+            <p>Com você, cada dia vira o melhor da minha vida.</p>
+            <img class="gif" src="https://media.tenor.com/yE9ev9SkNesAAAAM/kiss-milk-and-mocha.gif" alt="Ursinhos Milk and Mocha se beijando com corações">
+            <button onclick="nextPage()">Mais um pedacinho do meu amor 💗</button>
+        </div>
+        <div class="page" id="page3">
+            <h2>Minha promessa pra você</h2>
+            <p>Quero estar ao seu lado em todos os risos.</p>
+            <p>Quero te fazer a mulher mais feliz do universo, todos os dias.</p>
+            <button onclick="nextPage()">Mais uma coisinha ➜</button>
+        </div>
+        <div class="page" id="page4">
+            <h2>Só mais um pouquinho... 💕</h2>
+            <p>Você merece todo o carinho do mundo, e eu vou te dar isso todos os dias.</p>
+            <img class="gif" src="https://media.tenor.com/yE9ev9SkNesAAAAM/kiss-milk-and-mocha.gif" alt="Mais beijinho dos ursinhos fofos">
+            <button onclick="nextPage()">Agora sim, a surpresa final 🎁</button>
+        </div>
+        <div class="page" id="page5">
+            <h2>Uma foto especial só pra você 💕</h2>
+            <img class="final-image" src="https://media.discordapp.net/attachments/1465921543027687527/1470501986855030949/WhatsApp_Image_2026-02-09_at_16.29.22.jpeg?ex=698b8732&is=698a35b2&hm=6c008c1ba048648aa51ce317e2d9ab9aaff2e047016bf5070e439d42de6494a7&=&format=webp&width=495&height=881" alt="Foto especial">
+            <p class="gratitude">
+                Sou muito grato por você entender minhas brincadeiras e entrar na onda comigo.<br>
+                Espero que isso dure por bastante tempo, porque brincar e rir com você é uma das coisas que mais amo na vida 💕
+            </p>
+            <button onclick="nextPage()">Continuar ➜</button>
+        </div>
+	<div class="page" id="page6">
+            <h1>ANA, EU TE AMO DEMAIS! ❤️</h1>
+            <p>Você é meu presente, meu futuro, meu tudo.</p>
+            <img class="final-image" src="https://media.discordapp.net/attachments/1465921543027687527/1470493242880426045/WhatsApp_Image_2026-02-09_at_15.41.29.jpeg?ex=698b7f0d&is=698a2d8d&hm=15c8b875d463533492658e6b6889f66b05f258d91af3862c8a4ea6027d7ea129&=&format=webp&width=1090&height=881" alt="Você, minha linda">
+            <p>Clique para uma chuva de amor só nossa...</p>
+            <button class="surpresa-btn" onclick="explosaoDeAmor()">Receber todo meu amor 💖</button>
+        </div>
+
+        <!-- JOGUINHO 1: MEMÓRIA (corrigido) -->
+        <div class="page" id="page7">
+            <h1>Joguinho 1: Memória dos Corações 💕</h1>
+            <p>Encontre os pares fofos! Cada match é um pedacinho do meu amor por você 😘</p>
+            <div id="memory-game" class="game-container"></div>
+            <p id="memory-message" class="game-message"></p>
+            <button onclick="resetMemory()">Jogar de novo</button>
+            <button onclick="nextGame('page8')">Próximo joguinho ➜</button>
+        </div>
+
+        <!-- JOGUINHO 2: CAÇA AO CORAÇÃO (corrigido) -->
+        <div class="page" id="page8">
+            <h1>Joguinho 2: Caça ao Coração 💖</h1>
+            <p>Clique nos corações que aparecem antes que sumam! Cada clique é um beijo meu pra você 😘</p>
+            <div id="heart-score">Pontos: 0</div>
+            <div id="heart-container"></div>
+            <p id="heart-message" class="game-message"></p>
+            <button onclick="startHeartHunt()">Começar Caça</button>
+            <button onclick="nextGame('page9')">Próximo joguinho ➜</button>
+        </div>
+
+        <!-- JOGUINHO 3: DESENHE UM CORAÇÃO -->
+        <div class="page" id="page9">
+            <h1>Joguinho 3: Desenhe um Coração pra mim 💕</h1>
+            <p>Use o mouse ou dedo pra desenhar um coração bem grande! Seu desenho é perfeito como você 😘</p>
+            <canvas id="drawing-canvas" width="400" height="300" class="game-container"></canvas>
+            <p id="draw-message" class="game-message"></p>
+            <button onclick="clearCanvas()">Limpar tela</button>
+            <button onclick="nextGame('page10')">Próximo joguinho ➜</button>
+        </div>
+
+        <!-- JOGUINHO 4: PERGUNTINHAS ROMÂNTICAS -->
+        <div class="page" id="page10">
+            <h1>Joguinho 4: Perguntinhas só nossas 💕</h1>
+            <p>Responda essas perguntinhas sobre nós dois! Cada resposta certa é um ponto no nosso coração 😘</p>
+            <div id="quiz-container" class="game-container"></div>
+            <p id="quiz-result" class="game-message"></p>
+            <button onclick="startQuiz()">Começar Quiz</button>
+            <button onclick="nextGame('page11')">Finalizar com amor ➜</button>
+        </div>
+
+        <!-- Página final -->
+        <div class="page" id="page11">
+            <h1>Você é incrível, meu amor! ❤️</h1>
+            <p>Obrigado por brincar comigo... cada momento com você é uma vitória. Te amo infinitamente 💞</p>
+            <p>Agora me manda um monte de ❤️ e um beijo virtual? 😘</p>
+            <button onclick="explosaoDeAmor()">Mais uma explosão de amor!</button>
+        </div>
+    </div>
+
+    <audio id="musica" loop preload="auto">
+        <source src="https://image2url.com/r2/default/audio/1770722358700-334b5d74-860e-4e61-9b01-ea6d8e5e51b9.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        let pagina = 0;
+        const musica = document.getElementById('musica');
+
+        function playMusic() {
+            musica.muted = false;
+            musica.play().catch(() => setTimeout(() => musica.play(), 300));
+        }
+
+        function abrirCarta() {
+            playMusic();
+            document.getElementById('page0').style.display = 'none';
+            document.getElementById('page1').style.display = 'block';
+            pagina = 1;
+        }
+
+        function nextPage() {
+            const current = document.querySelector('.page[style*="block"]');
+            if (current) current.style.display = 'none';
+            setTimeout(() => {
+                const next = document.getElementById('page' + (++pagina));
+                if (next) next.style.display = 'block';
+            }, 800);
+        }
+
+        function nextGame(pageId) {
+            const current = document.querySelector('.page[style*="block"]');
+            if (current) current.style.display = 'none';
+            setTimeout(() => {
+                document.getElementById(pageId).style.display = 'block';
+            }, 800);
+        }
+
+        function explosaoDeAmor() {
+            playMusic();
+            musica.volume = 0.6;
+
+            // Chuva mais intensa e enfeitada
+            for (let i = 0; i < 300; i++) {
+                let heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerText = ['💖','❤️','💕','💘','💗','💞','🫶','💓','💙','💜','💛','💚','🌸','✨','🐻'][Math.floor(Math.random()*15)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.bottom = '-100px';
+                heart.style.animationDuration = (Math.random() * 5 + 4) + 's';
+                heart.style.fontSize = (Math.random() * 40 + 30) + 'px';
+                heart.style.opacity = Math.random() * 0.6 + 0.4;
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 10000);
+            }
+
+            for (let i = 0; i < 400; i++) {
+                let conf = document.createElement('div');
+                conf.className = 'confetti';
+                conf.style.background = ['#ff69b4','#ba55d3','#ff1493','#ffb6c1','#da70d6','#ffc0cb','#ff85a1','#ff4d6d','#c9184a','#ff758f','#ff8c99','#ffb3c1'][Math.floor(Math.random()*12)];
+                conf.style.left = Math.random() * 100 + 'vw';
+                conf.style.bottom = '-80px';
+                conf.style.animationDuration = (Math.random() * 6 + 5) + 's';
+                conf.style.width = (Math.random() * 15 + 10) + 'px';
+                conf.style.height = (Math.random() * 15 + 10) + 'px';
+                conf.style.opacity = Math.random() * 0.6 + 0.4;
+                document.body.appendChild(conf);
+                setTimeout(() => conf.remove(), 10000);
+            }
+
+            setTimeout(() => {
+                alert("Ana, você é meu mundo inteiro! Te amo mais que tudo 💞\n\nManda um ❤️ de volta? 😍");
+                nextGame('page7');
+            }, 3500);
+        }
+
+        // ======================================
+        // JOGO 1: MEMÓRIA (corrigido)
+        // ======================================
+        const memoryCards = [
+            { name: 'heart', symbol: '❤️' },
+            { name: 'heart', symbol: '❤️' },
+            { name: 'kiss', symbol: '💋' },
+            { name: 'kiss', symbol: '💋' },
+            { name: 'bear', symbol: '🐻💕' },
+            { name: 'bear', symbol: '🐻💕' },
+            { name: 'flower', symbol: '🌸' },
+            { name: 'flower', symbol: '🌸' },
+            { name: 'sparkle', symbol: '✨' },
+            { name: 'sparkle', symbol: '✨' },
+            { name: 'love', symbol: '💖' },
+            { name: 'love', symbol: '💖' }
+        ];
+
+        let memoryFlipped = [];
+        let memoryMatched = 0;
+        let memoryLock = false;
+        const memoryBoard = document.getElementById('memory-game');
+        const memoryMsg = document.getElementById('memory-message');
+
+        function shuffle(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        function createMemoryCard(card) {
+            const el = document.createElement('div');
+            el.classList.add('memory-card');
+            el.dataset.name = card.name;
+
+            const inner = document.createElement('div');
+            inner.classList.add('memory-card-inner');
+
+            const front = document.createElement('div');
+            front.classList.add('memory-card-front');
+            front.textContent = card.symbol;
+
+            const back = document.createElement('div');
+            back.classList.add('memory-card-back');
+            back.textContent = '❓';
+
+            inner.appendChild(front);
+            inner.appendChild(back);
+            el.appendChild(inner);
+
+            el.addEventListener('click', flipMemoryCard);
+            return el;
+        }
+
+        function startMemory() {
+            memoryBoard.innerHTML = '';
+            memoryMsg.textContent = '';
+            memoryMatched = 0;
+            memoryFlipped = [];
+            memoryLock = false;
+            shuffle(memoryCards);
+
+            memoryCards.forEach(card => {
+                memoryBoard.appendChild(createMemoryCard(card));
+            });
+        }
+
+        function flipMemoryCard() {
+            if (memoryLock || this.classList.contains('flipped') || this.classList.contains('matched')) return;
+
+            this.classList.add('flipped');
+            memoryFlipped.push(this);
+
+            if (memoryFlipped.length === 2) {
+                memoryLock = true;
+                checkMemoryMatch();
+            }
+        }
+
+        function checkMemoryMatch() {
+            const [c1, c2] = memoryFlipped;
+
+            if (c1.dataset.name === c2.dataset.name) {
+                c1.classList.add('matched');
+                c2.classList.add('matched');
+                memoryMatched += 2;
+                memoryFlipped = [];
+                memoryLock = false;
+
+                // Mini explosão ao match
+                for (let i = 0; i < 20; i++) {
+                    let heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.innerText = '💕';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.bottom = '-50px';
+                    heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                    document.body.appendChild(heart);
+                    setTimeout(() => heart.remove(), 6000);
+                }
+
+                if (memoryMatched === memoryCards.length) {
+                    memoryMsg.textContent = "Você ganhou o jogo de memória! Te amo demais, minha gordinha 💕";
+                }
+            } else {
+                setTimeout(() => {
+                    c1.classList.remove('flipped');
+                    c2.classList.remove('flipped');
+                    memoryFlipped = [];
+                    memoryLock = false;
+                }, 1200);
+            }
+        }
+
+        function resetMemory() {
+            startMemory();
+        }
+
+        // Inicializa o primeiro jogo quando a página for ativada
+        document.getElementById('page6').addEventListener('transitionend', () => {
+            if (document.getElementById('page6').classList.contains('active')) {
+                startMemory();
+            }
+        });
+
+        // ======================================
+        // JOGO 2: CAÇA AO CORAÇÃO (corrigido)
+        // ======================================
+        let heartScore = 0;
+        const heartScoreDisplay = document.getElementById('heart-score');
+        const heartContainer = document.getElementById('heart-container');
+        const heartMsg = document.getElementById('heart-message');
+        let heartInterval;
+
+        function createHeartHunt() {
+            const heart = document.createElement('div');
+            heart.className = 'heart-hunt-heart';
+            heart.innerText = '💖';
+            heart.style.left = Math.random() * 90 + '%';
+            heart.style.top = Math.random() * 90 + '%';
+            heart.style.fontSize = (Math.random() * 40 + 30) + 'px';
+
+            heart.onclick = () => {
+                heartScore++;
+                heartScoreDisplay.textContent = 'Pontos: ' + heartScore;
+                heart.style.opacity = '0';
+                heart.style.transform = 'scale(2) translateY(-100px)';
+                setTimeout(() => heart.remove(), 1000);
+
+                // Efeito ao clique: chuva extra de corações e confetes
+                for (let i = 0; i < 25; i++) {
+                    let miniHeart = document.createElement('div');
+                    miniHeart.className = 'heart';
+                    miniHeart.innerText = ['💕','❤️','💖','💗','💞'][Math.floor(Math.random()*5)];
+                    miniHeart.style.left = (Math.random() * 100) + 'vw';
+                    miniHeart.style.bottom = '-50px';
+                    miniHeart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                    miniHeart.style.fontSize = (Math.random() * 25 + 20) + 'px';
+                    document.body.appendChild(miniHeart);
+                    setTimeout(() => miniHeart.remove(), 6000);
+                }
+
+                for (let i = 0; i < 40; i++) {
+                    let miniConf = document.createElement('div');
+                    miniConf.className = 'confetti';
+                    miniConf.style.background = ['#ff69b4','#ba55d3','#ff1493','#ffb6c1','#da70d6','#ffc0cb'][Math.floor(Math.random()*6)];
+                    miniConf.style.left = Math.random() * 100 + 'vw';
+                    miniConf.style.bottom = '-50px';
+                    miniConf.style.animationDuration = (Math.random() * 5 + 4) + 's';
+                    miniConf.style.opacity = Math.random() * 0.6 + 0.4;
+                    document.body.appendChild(miniConf);
+                    setTimeout(() => miniConf.remove(), 9000);
+                }
+
+                if (heartScore >= 20) {
+                    heartMsg.textContent = "Você pegou todos os meus corações! Te amo infinito, Ana 💕 Agora me dá um beijo virtual? 😘";
+                    clearInterval(heartInterval);
+                }
+            };
+
+            heartContainer.appendChild(heart);
+            setTimeout(() => {
+                if (heart.parentNode) {
+                    heart.style.opacity = '0';
+                    heart.style.transform = 'scale(0.5) translateY(100px)';
+                    setTimeout(() => heart.remove(), 3000);
+                }
+            }, 3000);
+        }
+
+        function startHeartHunt() {
+            heartScore = 0;
+            heartScoreDisplay.textContent = 'Pontos: 0';
+            heartMsg.textContent = '';
+            heartContainer.innerHTML = '';
+            clearInterval(heartInterval);
+            heartInterval = setInterval(createHeartHunt, 800);
+        }
+
+        // ======================================
+        // JOGO 3: DESENHE UM CORAÇÃO (você disse que está incrível, mantive)
+        // ======================================
+        const drawCanvas = document.getElementById('drawing-canvas');
+        const drawCtx = drawCanvas.getContext('2d');
+        let drawing = false;
+        const drawMsg = document.getElementById('draw-message');
+
+        drawCanvas.addEventListener('mousedown', () => drawing = true);
+        drawCanvas.addEventListener('mousemove', drawFunc);
+        drawCanvas.addEventListener('mouseup', () => drawing = false);
+        drawCanvas.addEventListener('mouseout', () => drawing = false);
+        drawCanvas.addEventListener('touchstart', () => drawing = true);
+        drawCanvas.addEventListener('touchmove', drawFunc);
+        drawCanvas.addEventListener('touchend', () => drawing = false);
+
+        function drawFunc(e) {
+            if (!drawing) return;
+            const rect = drawCanvas.getBoundingClientRect();
+            const x = (e.clientX || e.touches[0].clientX) - rect.left;
+            const y = (e.clientY || e.touches[0].clientY) - rect.top;
+
+            drawCtx.lineWidth = 9;
+            drawCtx.lineCap = 'round';
+            drawCtx.strokeStyle = '#ff69b4';
+
+            drawCtx.lineTo(x, y);
+            drawCtx.stroke();
+            drawCtx.beginPath();
+            drawCtx.moveTo(x, y);
+        }
+
+        function clearCanvas() {
+            drawCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
+            drawMsg.textContent = '';
+        }
+
+        drawCanvas.addEventListener('mouseup', () => {
+            if (!drawMsg.textContent) {
+                drawMsg.textContent = "Que desenho lindo! Você é tão talentosa quanto amorosa... Te amo demais, Ana 💖";
+                for (let i = 0; i < 40; i++) {
+                    let heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.innerText = '💕';
+                    heart.style.position = 'fixed';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.bottom = '-50px';
+                    heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                    document.body.appendChild(heart);
+                    setTimeout(() => heart.remove(), 6000);
+                }
+            }
+        });
+
+        // ======================================
+        // JOGO 4: PERGUNTINHAS ROMÂNTICAS
+        // ======================================
+        const quizQuestions = [
+            { q: "Qual foi o nosso primeiro apelido carinhoso?" },
+            { q: "O que eu mais amo em você?" },
+            { q: "Qual música me lembra você?" },
+            { q: "Você prefere abraço apertado ou beijinho na testa?" },
+            { q: "Qual é a sua comida favorita?" },
+            { q: "O que mais te faz rir quando estamos juntos?" }
+        ];
+
+        let quizCurrent = 0;
+        let quizPoints = 0;
+        const quizContainer = document.getElementById('quiz-container');
+        const quizResult = document.getElementById('quiz-result');
+
+        function startQuiz() {
+            quizCurrent = 0;
+            quizPoints = 0;
+            quizResult.textContent = '';
+            quizContainer.innerHTML = '';
+            showQuizQuestion();
+        }
+
+        function showQuizQuestion() {
+            if (quizCurrent >= quizQuestions.length) {
+                quizResult.textContent = `Você acertou tudo! Te amo infinitamente, Ana 💕 Você é perfeita pra mim 😘`;
+                return;
+            }
+
+            const q = quizQuestions[quizCurrent];
+            quizContainer.innerHTML = `<p class="quiz-question">${q.q}</p>
+                <input type="text" id="quiz-answer" class="quiz-input" placeholder="Digite sua resposta...">
+                <button onclick="checkQuizAnswer()" style="margin-top:15px;">Responder</button>`;
+        }
+
+        function checkQuizAnswer() {
+            quizPoints++;
+            quizCurrent++;
+            quizResult.textContent = `Pontos: ${quizPoints}`;
+            showQuizQuestion();
+        }
+    </script>
+</body>
+</html>
